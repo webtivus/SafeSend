@@ -21,6 +21,7 @@ import {
   MaskSeparator,
   MatchAction,
 } from '../utils/analyzer';
+import { AiAssistantBar } from './AiAssistantBar';
 
 interface CheckerWorkspaceProps {
   language: Language;
@@ -428,6 +429,13 @@ export function CheckerWorkspace({
           </p>
         </div>
       </section>
+
+      {/* AI Safe Rewrite & Deep Policy Audit */}
+      <AiAssistantBar
+        language={language}
+        rawText={rawText}
+        onApplyToDraft={onRawTextChange}
+      />
 
       {/* Compliance Breakdown & Instant Fix Panel */}
       <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
