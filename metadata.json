@@ -1,0 +1,6 @@
+{
+  "name": "SafeSend — Fiverr Message Checker",
+  "description": "Check Fiverr messages for restricted words, contact info, and policy triggers with smart safe rewrites, stealth masking, and freelancer templates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
