@@ -215,14 +215,25 @@ export function AiAssistantBar({
 
       {/* Error State */}
       {!loading && error && (
-        <div className="px-4 sm:px-6 py-4 bg-red-50 text-red-900 text-xs flex items-start gap-2.5">
-          <ShieldAlert className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
-          <div>
-            <p className="font-semibold">
-              {isBn ? 'AI বিশ্লেষণ ব্যর্থ হয়েছে' : 'AI Analysis Failed'}
-            </p>
-            <p className="mt-0.5 text-red-800">{error}</p>
+        <div className="px-4 sm:px-6 py-4 bg-red-50 text-red-900 text-xs flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-start gap-2.5">
+            <ShieldAlert className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-semibold">
+                {isBn ? 'AI বিশ্লেষণ ব্যর্থ হয়েছে' : 'AI Analysis Failed'}
+              </p>
+              <p className="mt-0.5 text-red-800">{error}</p>
+            </div>
           </div>
+          {activeTask && (
+            <button
+              type="button"
+              onClick={() => runTask(activeTask)}
+              className="px-3 py-1.5 text-xs font-medium text-red-900 bg-white border border-red-200 rounded-lg hover:bg-red-100 whitespace-nowrap shrink-0 transition-colors"
+            >
+              {isBn ? 'আবার চেষ্টা করুন' : 'Try Again'}
+            </button>
+          )}
         </div>
       )}
 

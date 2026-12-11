@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Copy,
   Eye,
+  Languages,
   RotateCcw,
   ShieldAlert,
   ShieldCheck,
@@ -22,6 +23,7 @@ import {
   MatchAction,
 } from '../utils/analyzer';
 import { AiAssistantBar } from './AiAssistantBar';
+import { BanglaTranslationModal } from './BanglaTranslationModal';
 
 interface CheckerWorkspaceProps {
   language: Language;
@@ -71,6 +73,7 @@ export function CheckerWorkspace({
   const t = UI_COPY[language];
   const [showHighlights, setShowHighlights] = useState(true);
   const [focusedMatchId, setFocusedMatchId] = useState<string | null>(null);
+  const [banglaModalOpen, setBanglaModalOpen] = useState(false);
 
   const wordCount = rawText.trim() ? rawText.trim().split(/\s+/).length : 0;
   const outputWordCount = analysis.plainOutput.trim()
@@ -326,10 +329,19 @@ export function CheckerWorkspace({
                   </button>
                 )}
               </div>
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-mono text-slate-500 tabular-nums">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <span className="hidden sm:inline text-xs font-mono text-slate-500 tabular-nums">
                   {analysis.plainOutput.length} {t.charsUnit} · {outputWordCount} {t.wordsUnit}
                 </span>
+                <button
+                  type="button"
+                  onClick={() => setBanglaModalOpen(true)}
+                  disabled={!rawText.trim()}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap shrink-0 transition-colors"
+                >
+                  <Languages className="w-3.5 h-3.5 text-emerald-700" />
+                  <span>{language === 'bn' ? 'বাংলা অনুবাদ' : 'Bangla View'}</span>
+                </button>
                 <button
                   type="button"
                   onClick={onCopyOutput}
@@ -579,6 +591,14 @@ export function CheckerWorkspace({
           </div>
         )}
       </section>
+
+      <BanglaTranslationModal
+        open={banglaModalOpen}
+        onClose={() => setBanglaModalOpen(false)}
+        language={language}
+        rawText={rawText}
+        checkedText={analysis.plainOutput}
+      />
     </div>
   );
 }
